@@ -1,0 +1,10 @@
+Which structure uses FIFO? | Stack | Queue | Heap | Tree | B | 2
+A binary search needs which input? | Random | Encrypted | Sorted | Hashed | C | 2
+Which operation removes the top item of a stack? | Pop | Push | Peek | Insert | A | 2
+Which traversal visits a BST in sorted order? | Preorder | Postorder | Level order | Inorder | D | 2
+Which structure supports breadth-first traversal? | Queue | Stack | Set | Tuple | A | 2
+Worst-case linear search time? | O(1) | O(log n) | O(n) | O(n²) | C | 2
+How many edges does a tree with 12 nodes have? | 10 | 11 | 12 | 13 | B | 2
+Array access by valid index takes what time? | O(n) | O(n²) | O(log n) | O(1) | D | 2
+Which algorithm uses divide and conquer? | Bubble sort | Merge sort | Insertion sort | Linear search | B | 2
+What does a linked list node typically store? | Data and a link | Only its index | A matrix | A timestamp only | A | 2

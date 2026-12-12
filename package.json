@@ -1,0 +1,15 @@
+{
+  "name": "campusflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "seed": "node backend/seed.js",
+    "load-test": "node backend/load.js",
+    "test": "node backend/test.js && node backend/round-test.js && node backend/report-test.js"
+  }
+}

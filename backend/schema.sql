@@ -1,0 +1,15 @@
+CREATE TABLE users(id INTEGER PRIMARY KEY,name TEXT,rollNumber TEXT COLLATE NOCASE UNIQUE,email TEXT COLLATE NOCASE UNIQUE,passwordHash TEXT,role TEXT,semester INTEGER,department TEXT,defaulter INTEGER DEFAULT 0);
+CREATE TABLE challans(id INTEGER PRIMARY KEY,challanNumber TEXT COLLATE NOCASE UNIQUE,student INTEGER REFERENCES users,semester INTEGER,amount INTEGER,dueDate TEXT,status TEXT DEFAULT 'generated',paidAt INTEGER,verificationCode TEXT UNIQUE,UNIQUE(student,semester));
+CREATE INDEX fee_status ON challans(status);
+CREATE TABLE courses(id INTEGER PRIMARY KEY,code TEXT COLLATE NOCASE UNIQUE,title TEXT,creditHours INTEGER,semester INTEGER,department TEXT,totalSeats INTEGER,enrolledCount INTEGER DEFAULT 0 CHECK(enrolledCount BETWEEN 0 AND totalSeats));
+CREATE TABLE registrations(id INTEGER PRIMARY KEY,student INTEGER REFERENCES users,course INTEGER REFERENCES courses,status TEXT,createdAt INTEGER,UNIQUE(student,course));
+CREATE INDEX queue ON registrations(course,status,createdAt);
+CREATE TABLE registrationWindows(semester INTEGER PRIMARY KEY,startTime INTEGER,endTime INTEGER,isOpen INTEGER);
+CREATE TABLE notifications(id INTEGER PRIMARY KEY,student INTEGER,message TEXT,createdAt INTEGER);
+CREATE TABLE exams(id INTEGER PRIMARY KEY,course INTEGER REFERENCES courses,title TEXT,type TEXT,date TEXT,startTime TEXT,durationMinutes INTEGER,room TEXT,totalMarks INTEGER,questions TEXT,opensAt INTEGER,closesAt INTEGER,isDateSheetPublished INTEGER DEFAULT 0,isResultPublished INTEGER DEFAULT 0,revised INTEGER DEFAULT 0);
+CREATE TABLE examAttempts(id INTEGER PRIMARY KEY,exam INTEGER REFERENCES exams,student INTEGER REFERENCES users,answers TEXT,startedAt INTEGER,submittedAt INTEGER,score REAL,status TEXT,UNIQUE(exam,student));
+CREATE TABLE results(id INTEGER PRIMARY KEY,exam INTEGER REFERENCES exams,student INTEGER REFERENCES users,marks REAL,grade TEXT,semester INTEGER,publishedAt INTEGER,UNIQUE(exam,student));
+CREATE INDEX attempt_status ON examAttempts(status,exam);
+CREATE INDEX result_owner ON results(student,semester,publishedAt);
+CREATE INDEX schedule_by_course ON exams(course,isDateSheetPublished,opensAt);
+CREATE INDEX messages_by_owner ON notifications(student,id);

@@ -1,0 +1,6 @@
+{$DOMAIN} {
+    encode gzip
+    reverse_proxy portal:8080 {
+        header_up X-Campus-IP {remote_host}
+    }
+}
